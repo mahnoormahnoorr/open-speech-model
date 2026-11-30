@@ -6,7 +6,7 @@ accelerate==1.12.0     # needed by transformers for training and device_map
 jiwer                  # WER and CER
 soundfile              # reading and writing audio
 librosa                # decoding and resampling audio
-openai                 # AITTA API
+qwen-asr==0.0.6
 
 # qwen-asr itself is installed separately with --no-deps (see README.md):
 # its other dependencies (gradio, flask, sox, ...) are only for its web demo.
