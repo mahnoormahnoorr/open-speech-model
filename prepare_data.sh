@@ -52,5 +52,5 @@ export SRUN_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK
 
 # ---- Run ----------------------------------------------------------------------------
 # $* = the options given after the script name in sbatch
-srun singularity run --env PYTHONPATH=$PYTHONPATH:\$PYTHONPATH ${SIF} bash -c "
+srun singularity exec --env PYTHONPATH=$PYTHONPATH:\$PYTHONPATH ${SIF} bash -c "
 python prepare_data.py $*"

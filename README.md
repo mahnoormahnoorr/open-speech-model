@@ -76,7 +76,7 @@ Apptainer> source venv/bin/activate
 export PYTHONPATH="$PWD/venv/lib/python3.12/site-packages:$PYTHONPATH"
 export SRUN_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK
 
-srun singularity run --env PYTHONPATH=$PYTHONPATH:\$PYTHONPATH ${SIF} bash -c "
+srun singularity exec --env PYTHONPATH=$PYTHONPATH:\$PYTHONPATH ${SIF} bash -c "
 python whisper/evaluate.py $*"
 ```
 
