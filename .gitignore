@@ -2,11 +2,12 @@
 # Slurm logs (the folder itself is kept, Slurm needs it)
 slurm-*.out
 slurm-*.err
-logs/
-!logs/.gitkeep
+logs/*
+
 
 # Python virtual environments
-venv/
+**venv/
+
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/
@@ -21,3 +22,10 @@ asr/
 core
 core.*
 
+# Aitta related
+aitta/.env
+aitta-venv/
+aitta/my_audio/*
+!aitta/my_audio/.gitkeep
+aitta/transcripts/
+ 
