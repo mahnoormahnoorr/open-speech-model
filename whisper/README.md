@@ -57,13 +57,30 @@ expect a better WER after only 30 quick steps; the point is to see how it works.
 
 ## 4. Transcribe your own audio
 
+Steps 1–3 need recordings with correct transcripts, so that WER and CER can be
+calculated. To transcribe recordings you don't have transcripts for, copy them
+to a folder and run `transcribe.sh` with any model, a ready one or
+your fine-tuned one:
+
 ```bash
-sbatch whisper/transcribe.sh --model whisper-small-fi --language fi --audio /scratch/project_462001302/my_audio/
+mkdir -p /scratch/project_462001302/$USER/my_audio      # copy your recordings here
+sbatch whisper/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/
+sbatch whisper/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/ --model whisper-small --language fi
 ```
 
-Any audio format works, and long recordings are split into 30-second pieces
-automatically. Leave out `--language` to let the model detect it. Transcripts
-are shown in the log and saved in `$WORK/results/<model>-transcribe/transcripts.jsonl`.
+- **Audio:** a file or a folder (subfolders too), in any common audio or video
+  format (WAV, MP3, M4A, FLAC, MP4, ...).
+- **Length:** any. Whisper listens to 30 seconds at a time, so longer
+  recordings are transcribed 30 seconds at a time and the text is joined
+  automatically.
+- **Model:** `openai/whisper-large-v3-turbo` unless you give `--model`.
+- **Language:** leave out `--language` to let the model detect it.
+
+**Look at:** the beginning of each transcript in the log. All transcripts are in
+`asr-data/transcripts/<model>/`: one `.txt` file per recording, and
+`transcripts.jsonl` with all of them. There is no WER here, so read the
+transcripts and listen to parts of the recordings to judge them. Submitting the
+same job again skips recordings that are already transcribed.
 
 ## Files
 
