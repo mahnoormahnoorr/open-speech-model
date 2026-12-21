@@ -74,8 +74,6 @@ Apptainer> python -m venv venv --system-site-packages
 Apptainer> source venv/bin/activate
 # The extra packages
 (venv) Apptainer> pip install --no-cache-dir -r requirements.txt
-# qwen-asr without its demo dependencies (gradio etc.; see requirements.txt)
-(venv) Apptainer> pip install --no-cache-dir --no-deps qwen-asr==0.0.6
 # Leave the container
 (venv) Apptainer> exit
 ```
