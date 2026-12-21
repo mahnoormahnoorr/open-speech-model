@@ -1,0 +1,4 @@
+openai>=1.40      # client for Aitta's OpenAI-compatible API
+soundfile>=0.12   # reads WAV/FLAC/OGG when ffmpeg is not installed
+numpy
+python-dotenv     # reads the settings and token from .env

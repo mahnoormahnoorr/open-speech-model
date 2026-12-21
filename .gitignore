@@ -1,13 +1,17 @@
 # Slurm output files (default names: slurm-<jobid>.out / .err)
+# Slurm logs (the folder itself is kept, Slurm needs it)
 slurm-*.out
 slurm-*.err
-logs/
+logs/*
+
 
 # Python virtual environments
-venv/
+**venv/
+
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/
+__pycache__/
 
 # Preprocessed data and fine-tuning outputs
 Qwen3-ASR/data/
@@ -17,3 +21,11 @@ asr/
 # Core dumps from crashed processes
 core
 core.*
+
+# Aitta related
+aitta/.env
+aitta-venv/
+aitta/my_audio/*
+!aitta/my_audio/.gitkeep
+aitta/transcripts/
+ 
