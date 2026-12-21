@@ -2,8 +2,8 @@
 Transcribe the test set with one or more Qwen3-ASR models and score them.
 
     python qwen/evaluate.py --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B
-    python qwen/evaluate.py --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi
-    python qwen/evaluate.py --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi --quick
+    python qwen/evaluate.py --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi-finetuned
+    python qwen/evaluate.py --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi-finetuned --quick
 
 --models: Hugging Face ids and/or names of your fine-tuned models.
 --quick: only the first 32 sentences, and your '-quick' fine-tuned models.

@@ -3,14 +3,14 @@ Transcribe your own recordings with a Whisper model. No correct transcripts are
 needed, so no WER or CER is calculated: read the transcripts to judge them.
 
     python whisper/transcribe.py --audio /scratch/<project>/$USER/my_audio/
-    python whisper/transcribe.py --audio interview.mp3 --model whisper-small-fi --language fi
+    python whisper/transcribe.py --audio interview.mp3 --model whisper-small-fi-finetuned --language fi
 
 --audio:    a recording or a folder of them (WAV, MP3, M4A, FLAC, OGG, MP4, ...).
             Any length: Whisper hears 30 seconds at a time, so longer recordings
             are cut into overlapping 30-second windows, and the texts of the
             windows are joined automatically.
 --model:    a Hugging Face id (default: openai/whisper-large-v3-turbo) or the
-            name of your fine-tuned model, e.g. whisper-small-fi.
+            name of your fine-tuned model, e.g. whisper-small-fi-finetuned.
 --language: e.g. fi or en. Leave it out to let the model detect the language.
 
 Output: $WORK/transcripts/<model>/ with one .txt file per recording and

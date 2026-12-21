@@ -41,8 +41,8 @@ with `--quick`.
 For a faster run, use `--model Qwen/Qwen3-ASR-0.6B`.
 
 The finetuned model is saved as `$WORK/models/<name>/final`, where the name is
-`<model>-<language>`, e.g. `qwen3-asr-1.7b-fi` or `qwen3-asr-0.6b-fi`
-(`qwen3-asr-1.7b-fi-quick` with `--quick`). Checkpoints are saved every
+`<model>-<language>-finetuned`, e.g. `qwen3-asr-1.7b-fi-finetuned` or `qwen3-asr-0.6b-fi-finetuned`
+(`qwen3-asr-1.7b-fi-finetuned-quick` with `--quick`). Checkpoints are saved every
 `--save_steps` steps next to it. `final` is the model after the last step.
 
 With 8 GPUs, `--batch_size` is per GPU: the effective batch is
@@ -71,8 +71,8 @@ need to do anything.
 ## 3. Compare the ready and fine-tuned model
 
 ```bash
-sbatch qwen/evaluate.sh --data fleurs-fi --quick --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi
-sbatch qwen/evaluate.sh --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi
+sbatch qwen/evaluate.sh --data fleurs-fi --quick --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi-finetuned
+sbatch qwen/evaluate.sh --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi-finetuned
 ```
 
 ## 4. Transcribe your own audio
@@ -86,7 +86,7 @@ your fine-tuned one:
 mkdir -p /scratch/project_462001302/$USER/my_audio      # copy your recordings here
 sbatch qwen/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/
 sbatch qwen/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/ --model Qwen/Qwen3-ASR-0.6B
-sbatch qwen/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/ --model qwen3-asr-1.7b-fi --language fi
+sbatch qwen/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/ --model qwen3-asr-1.7b-fi-finetuned --language fi
 ```
 
 - **Audio:** a file or a folder (subfolders too), in any common audio or video

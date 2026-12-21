@@ -12,8 +12,8 @@
 #
 # Transcribe the test set with one or more models and score them (WER, CER).
 #
-#     sbatch qwen/evaluate.sh --data fleurs-fi --quick --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi
-#     sbatch qwen/evaluate.sh --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi
+#     sbatch qwen/evaluate.sh --data fleurs-fi --quick --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi-finetuned
+#     sbatch qwen/evaluate.sh --data fleurs-fi --models Qwen/Qwen3-ASR-1.7B qwen3-asr-1.7b-fi-finetuned
 #
 # Results: $WORK/results/<name>/ (summary.md, side_by_side.tsv, transcripts.jsonl)
 # More options: see the top of qwen/evaluate.py

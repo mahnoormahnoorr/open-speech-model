@@ -6,7 +6,7 @@ Fine-tune a Whisper model on data prepared with prepare_data.py.
     python whisper/finetune.py --data fleurs-fi --model openai/whisper-small
 
 The model is saved in $WORK/models/<name>/final, where <name> is
-<model>-<language>, e.g. whisper-small-fi (with --quick: whisper-small-fi-quick).
+<model>-<language>-finetuned, e.g. whisper-small-fi-finetuned (with --quick: whisper-small-fi-finetuned-quick).
 The checkpoint with the best validation WER is kept as the final model.
 Use the name with evaluate.py and transcribe.py.
 
@@ -71,7 +71,7 @@ def main():
     p.add_argument("--data", required=True, help="Prepared data name, e.g. fleurs-fi")
     p.add_argument("--model", default=None,
                    help="Default: openai/whisper-large-v3-turbo (openai/whisper-small with --quick)")
-    p.add_argument("--name", default=None, help="Name of the fine-tuned model (default: <model>-<language>)")
+    p.add_argument("--name", default=None, help="Name of the fine-tuned model (default: <model>-<language>-finetuned)")
     p.add_argument("--quick", action="store_true",
                    help="Try it quickly: 64 training sentences, 30 steps, 32 validation sentences")
     p.add_argument("--epochs", type=float, default=5)
@@ -98,7 +98,7 @@ def main():
     else:
         valid = valid.select(range(min(200, len(valid))))   # enough for following progress
 
-    name = args.name or f"{model_id.split('/')[-1]}-{language}" + ("-quick" if args.quick else "")
+    name = args.name or f"{model_id.split('/')[-1]}-{language}-finetuned" + ("-quick" if args.quick else "")
     out_dir = os.path.join(WORK, "models", name)
 
     if int(os.environ.get("RANK", 0)) == 0:

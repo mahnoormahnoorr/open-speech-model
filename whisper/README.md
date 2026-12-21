@@ -33,7 +33,7 @@ sbatch whisper/finetune_1gpu.sh --data fleurs-fi --model openai/whisper-large-v3
 ```
 
 The model is saved as `$WORK/models/<name>/final`, where the name is
-`<model>-<language>`, e.g. `whisper-small-fi` (`whisper-small-fi-quick` with
+`<model>-<language>-finetuned`, e.g. `whisper-small-fi-finetuned` (`whisper-small-fi-finetuned-quick` with
 `--quick`). The checkpoint with the best validation WER becomes `final`.
 
 With 8 GPUs, `--batch_size` is per GPU, so the effective batch is 8 times larger.
@@ -47,12 +47,12 @@ Continue a stopped run with `--resume`. More options: see the top of `finetune.p
 ## 3. Compare the ready and fine-tuned model
 
 ```bash
-sbatch whisper/evaluate.sh --data fleurs-fi --quick --models openai/whisper-small whisper-small-fi
-sbatch whisper/evaluate.sh --data fleurs-fi --models openai/whisper-small whisper-small-fi
+sbatch whisper/evaluate.sh --data fleurs-fi --quick --models openai/whisper-small whisper-small-fi-finetuned
+sbatch whisper/evaluate.sh --data fleurs-fi --models openai/whisper-small whisper-small-fi-finetuned
 ```
 
-With `--quick`, `whisper-small-fi` automatically means your quick model
-`whisper-small-fi-quick`, so the two commands are otherwise identical. Don't
+With `--quick`, `whisper-small-fi-finetuned` automatically means your quick model
+`whisper-small-fi-finetuned-quick`, so the two commands are otherwise identical. Don't
 expect a better WER after only 30 quick steps; the point is to see how it works.
 
 ## 4. Transcribe your own audio

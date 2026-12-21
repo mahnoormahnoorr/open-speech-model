@@ -38,7 +38,7 @@ and English. You can:
 ```
 /scratch/project_462001302/asr-data/
 ├── data/          prepared datasets, e.g. data/fleurs-fi
-├── models/        fine-tuned models, e.g. models/whisper-small-fi/final
+├── models/        fine-tuned models, e.g. models/whisper-small-fi-finetuned/final
 ├── results/       evaluations, e.g. results/fleurs-fi-test-whisper-small/
 ├── transcripts/   transcripts of your own audio, e.g. transcripts/whisper-large-v3-turbo/
 └── hf-cache/      models and datasets downloaded from Hugging Face

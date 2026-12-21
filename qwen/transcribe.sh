@@ -14,7 +14,7 @@
 # Any audio or video format and any length; a file or a whole folder.
 #
 #     sbatch qwen/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/
-#     sbatch qwen/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/ --model qwen3-asr-1.7b-fi --language fi
+#     sbatch qwen/transcribe.sh --audio /scratch/project_462001302/$USER/my_audio/ --model qwen3-asr-1.7b-fi-finetuned --language fi
 #
 # Default model: Qwen/Qwen3-ASR-1.7B. Leave out --language to let the model detect it.
 # Transcripts: $WORK/transcripts/<model>/ (one .txt per recording + transcripts.jsonl)

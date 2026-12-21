@@ -3,13 +3,13 @@ Transcribe your own recordings with a Qwen3-ASR model. No correct transcripts
 are needed, so no WER or CER is calculated: read the transcripts to judge them.
 
     python qwen/transcribe.py --audio /scratch/<project>/$USER/my_audio/
-    python qwen/transcribe.py --audio interview.mp3 --model qwen3-asr-1.7b-fi --language fi
+    python qwen/transcribe.py --audio interview.mp3 --model qwen3-asr-1.7b-fi-finetuned --language fi
 
 --audio:    a recording or a folder of them (WAV, MP3, M4A, FLAC, OGG, MP4, ...).
             Any length: recordings longer than 5 minutes are split into pieces
             of at most 5 minutes at quiet moments, and the text is joined.
 --model:    a Hugging Face id (default: Qwen/Qwen3-ASR-1.7B) or the name of
-            your fine-tuned model, e.g. qwen3-asr-1.7b-fi.
+            your fine-tuned model, e.g. qwen3-asr-1.7b-fi-finetuned.
 --language: e.g. fi or en. Leave it out to let the model detect the language.
 
 Output: $WORK/transcripts/<model>/ with one .txt file per recording and

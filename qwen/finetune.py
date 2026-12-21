@@ -5,7 +5,7 @@ Fine-tune Qwen3-ASR on data prepared with prepare_data.py.
     python qwen/finetune.py --data fleurs-fi             # full run, 3 epochs
 
 The model is saved in $WORK/models/<name>/final, where <name> is
-<model>-<language>, e.g. qwen3-asr-1.7b-fi (with --quick: qwen3-asr-1.7b-fi-quick).
+<model>-<language>-finetuned, e.g. qwen3-asr-1.7b-fi-finetuned (with --quick: qwen3-asr-1.7b-fi-finetuned-quick).
 Use the name with evaluate.py and transcribe.py.
 
 Qwen3-ASR expects each training transcript to start with a language tag:
@@ -104,7 +104,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data", required=True, help="Prepared data name, e.g. fleurs-fi")
     p.add_argument("--model", default="Qwen/Qwen3-ASR-1.7B")
-    p.add_argument("--name", default=None, help="Name of the fine-tuned model (default: <model>-<language>)")
+    p.add_argument("--name", default=None, help="Name of the fine-tuned model (default: <model>-<language>-finetuned)")
     p.add_argument("--quick", action="store_true",
                    help="Try it quickly: 64 training sentences, 30 steps, 32 validation sentences")
     p.add_argument("--epochs", type=float, default=3)
@@ -125,7 +125,7 @@ def main():
         train, valid = train.select(range(min(64, len(train)))), valid.select(range(min(32, len(valid))))
         max_steps, args.save_steps, args.grad_acc = 30, 10, 1
 
-    name = args.name or f"{args.model.split('/')[-1].lower()}-{language}" + ("-quick" if args.quick else "")
+    name = args.name or f"{args.model.split('/')[-1].lower()}-{language}-finetuned" + ("-quick" if args.quick else "")
     out_dir = os.path.join(WORK, "models", name)
     if int(os.environ.get("RANK", 0)) == 0:
         print(f"Model (start) : {args.model}")

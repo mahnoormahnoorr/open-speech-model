@@ -2,8 +2,8 @@
 Transcribe the test set with one or more Whisper models and score them.
 
     python whisper/evaluate.py --data fleurs-fi --models openai/whisper-small
-    python whisper/evaluate.py --data fleurs-fi --models openai/whisper-small whisper-small-fi
-    python whisper/evaluate.py --data fleurs-fi --models openai/whisper-small whisper-small-fi --quick
+    python whisper/evaluate.py --data fleurs-fi --models openai/whisper-small whisper-small-fi-finetuned
+    python whisper/evaluate.py --data fleurs-fi --models openai/whisper-small whisper-small-fi-finetuned --quick
 
 --models: Hugging Face ids and/or names of your fine-tuned models.
 --quick: only the first 32 sentences, and your '-quick' fine-tuned models.

@@ -12,7 +12,7 @@
 #
 # Transcribe your own audio files (any format) with a ready or fine-tuned model.
 #
-#     sbatch whisper/transcribe.sh --model whisper-small-fi --language fi --audio /scratch/project_462001302/my_audio/
+#     sbatch whisper/transcribe.sh --model whisper-small-fi-finetuned --language fi --audio /scratch/project_462001302/my_audio/
 #
 # Results: $WORK/results/<model>-transcribe/transcripts.jsonl
 # More options: see the top of whisper/transcribe.py

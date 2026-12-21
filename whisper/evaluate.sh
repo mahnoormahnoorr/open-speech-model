@@ -12,8 +12,8 @@
 #
 # Transcribe the test set with one or more models and score them (WER, CER).
 #
-#     sbatch whisper/evaluate.sh --data fleurs-fi --quick --models openai/whisper-small whisper-small-fi
-#     sbatch whisper/evaluate.sh --data fleurs-fi --models openai/whisper-small whisper-small-fi
+#     sbatch whisper/evaluate.sh --data fleurs-fi --quick --models openai/whisper-small whisper-small-fi-finetuned
+#     sbatch whisper/evaluate.sh --data fleurs-fi --models openai/whisper-small whisper-small-fi-finetuned
 #
 # Results: $WORK/results/<name>/ (summary.md, side_by_side.tsv, transcripts.jsonl)
 # More options: see the top of whisper/evaluate.py
